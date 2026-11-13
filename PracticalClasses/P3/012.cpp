@@ -3,6 +3,7 @@
 using namespace std;
 
 //BSC aplicado a lower bound
+//devolve -1 se não houver nenhum elemento maior ou igual á key
 int lowerBound(const vector<int> & v, int key){
     int low, middle, high;
     low = 0;
@@ -18,6 +19,8 @@ int lowerBound(const vector<int> & v, int key){
     //é porque não existe nenhum elemento maior ou igual à chave. 
     //Então devolvemos -1.
     if (!(v[low] >= key))return -1; 
+    //é melhor usar:
+    //if (low == v.size()) return -1; 
     return low;
 
 }
